@@ -144,6 +144,339 @@ score = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span 
 กรอก 3 คน เฉลี่ย 81.67</pre></div></div>
     <div class="walkthrough"><strong>อธิบาย</strong><ol><li>รับค่าแรกก่อนเข้าลูป เพื่อให้ while มีค่าไว้ตรวจ</li><li>ในลูปสะสมผลรวมและนับจำนวน แล้วรับค่าถัดไปเป็นบรรทัดสุดท้าย</li><li>เมื่อพิมพ์ -1 เงื่อนไขเป็นเท็จ ลูปจบ แล้วคำนวณค่าเฉลี่ย</li></ol></div>
   </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.3</span>FizzBuzz: เกมนับเลขแบบมีกติกา</h4>
+    <p class="concept-line">เกมยอดฮิตในการสัมภาษณ์งานโปรแกรมเมอร์ นับ 1 ถึง 30 ถ้าหาร 3 ลงตัวพูด Fizz หาร 5 ลงตัวพูด Buzz หารทั้งคู่ลงตัวพูด FizzBuzz</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_3.py</span></div><pre class="source-code"><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">31</span>):
+    <span class="tok-kw">if</span> n % <span class="tok-num">15</span> == <span class="tok-num">0</span>:
+        <span class="tok-fn">print</span>(<span class="tok-str">"FizzBuzz"</span>, end=<span class="tok-str">" "</span>)
+    <span class="tok-kw">elif</span> n % <span class="tok-num">3</span> == <span class="tok-num">0</span>:
+        <span class="tok-fn">print</span>(<span class="tok-str">"Fizz"</span>, end=<span class="tok-str">" "</span>)
+    <span class="tok-kw">elif</span> n % <span class="tok-num">5</span> == <span class="tok-num">0</span>:
+        <span class="tok-fn">print</span>(<span class="tok-str">"Buzz"</span>, end=<span class="tok-str">" "</span>)
+    <span class="tok-kw">else</span>:
+        <span class="tok-fn">print</span>(n, end=<span class="tok-str">" "</span>)
+<span class="tok-fn">print</span>()</code></pre></div></div><div class="source-output"><span>ผลลัพธ์</span><pre>1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz Fizz 22 23 Fizz Buzz 26 Fizz 28 29 FizzBuzz</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>ตรวจ <code>n % 15 == 0</code> ก่อน เพราะเลขที่หาร 15 ลงตัวก็หาร 3 และ 5 ลงตัวด้วย ถ้าตรวจ 3 ก่อนจะได้แค่ Fizz</li><li><code>end=&quot; &quot;</code> สั่งให้ print ต่อท้ายด้วยช่องว่างแทนการขึ้นบรรทัดใหม่ ผลจึงเรียงอยู่บรรทัดเดียว</li><li><code>print()</code> ตัวสุดท้ายอยู่นอกลูป ใช้ขึ้นบรรทัดใหม่หนึ่งครั้งตอนจบ</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.4</span>ต้นคริสต์มาสจากดาว</h4>
+    <p class="concept-line">ทุกแถวมีช่องว่างลดลงและดาวเพิ่มขึ้น คำนวณจำนวนของทั้งสองอย่างจากเลขแถว แล้วต่อท้ายด้วยลำต้น</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_4.py</span></div><pre class="source-code"><code>height = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"ความสูงของต้นไม้: "</span>))
+
+<span class="tok-kw">for</span> row <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, height + <span class="tok-num">1</span>):
+    spaces = <span class="tok-str">" "</span> * (height - row)
+    stars = <span class="tok-str">"*"</span> * (<span class="tok-num">2</span> * row - <span class="tok-num">1</span>)
+    <span class="tok-fn">print</span>(spaces + stars)
+
+<span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">2</span>):
+    <span class="tok-fn">print</span>(<span class="tok-str">" "</span> * (height - <span class="tok-num">2</span>) + <span class="tok-str">"|||"</span>)
+<span class="tok-fn">print</span>(<span class="tok-str">"Merry Christmas!"</span>.<span class="tok-fn">center</span>(<span class="tok-num">2</span> * height - <span class="tok-num">1</span>))</code></pre></div></div><div class="source-output"><span>ผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</span><pre>ความสูงของต้นไม้: <b class="stdin">6</b>
+     *
+    ***
+   *****
+  *******
+ *********
+***********
+    |||
+    |||
+Merry Christmas!</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>แถวที่ <code>row</code> มีดาว <code>2 * row - 1</code> ดวง (1, 3, 5, ...) จึงขยายออกทั้งสองข้าง</li><li>ช่องว่างหน้าแถวคือ <code>height - row</code> ยิ่งแถวล่างยิ่งเว้นน้อย ปลายต้นไม้จึงอยู่ตรงกลางพอดี</li><li>ลำต้นกว้าง 3 ตัว จึงเว้น <code>height - 2</code> ช่องให้อยู่กลางต้น ส่วน <code>.center(...)</code> จัดข้อความให้อยู่กลาง (รายละเอียด string อยู่บทที่ 6)</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.5</span>ตารางสูตรคูณ 9 × 9 (ลูปซ้อนลูป)</h4>
+    <p class="concept-line">ลูปนอกเลือกแถว ลูปในเดินไปทีละคอลัมน์ เมื่อลูปในจบหนึ่งรอบก็ได้หนึ่งแถว นี่คือรูปแบบ “ลูปซ้อนลูป” (nested loop)</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_5.py</span></div><pre class="source-code"><code><span class="tok-fn">print</span>(<span class="tok-str">"    |"</span>, end=<span class="tok-str">""</span>)
+<span class="tok-kw">for</span> col <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">10</span>):
+    <span class="tok-fn">print</span>(<span class="tok-str">f"{col:&gt;4}"</span>, end=<span class="tok-str">""</span>)
+<span class="tok-fn">print</span>()
+<span class="tok-fn">print</span>(<span class="tok-str">"-"</span> * <span class="tok-num">41</span>)
+
+<span class="tok-kw">for</span> row <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">10</span>):
+    <span class="tok-fn">print</span>(<span class="tok-str">f"{row:&gt;3} |"</span>, end=<span class="tok-str">""</span>)
+    <span class="tok-kw">for</span> col <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">10</span>):
+        <span class="tok-fn">print</span>(<span class="tok-str">f"{row * col:&gt;4}"</span>, end=<span class="tok-str">""</span>)
+    <span class="tok-fn">print</span>()</code></pre></div></div><div class="source-output"><span>ผลลัพธ์</span><pre>    |   1   2   3   4   5   6   7   8   9
+-----------------------------------------
+  1 |   1   2   3   4   5   6   7   8   9
+  2 |   2   4   6   8  10  12  14  16  18
+  3 |   3   6   9  12  15  18  21  24  27
+  4 |   4   8  12  16  20  24  28  32  36
+  5 |   5  10  15  20  25  30  35  40  45
+  6 |   6  12  18  24  30  36  42  48  54
+  7 |   7  14  21  28  35  42  49  56  63
+  8 |   8  16  24  32  40  48  56  64  72
+  9 |   9  18  27  36  45  54  63  72  81</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>ส่วนแรกพิมพ์หัวคอลัมน์ 1 ถึง 9 ในบรรทัดเดียวด้วย <code>end=&quot;&quot;</code></li><li>ลูปนอก <code>row</code> วิ่ง 9 รอบ ในแต่ละรอบลูปใน <code>col</code> วิ่งอีก 9 รอบ รวมเป็น 81 ช่อง</li><li><code>print()</code> หลังลูปในทำให้ขึ้นแถวใหม่ ถ้าย้ายเข้าไปในลูปในจะได้ทีละตัวต่อบรรทัด</li><li><code>{row * col:&gt;4}</code> จองที่ 4 ตัวอักษรชิดขวา ตัวเลข 1 หลักและ 2 หลักจึงตรงคอลัมน์กัน</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.6</span>ทอยลูกเต๋า 2 ลูก: ผลรวมไหนออกบ่อยสุด</h4>
+    <p class="concept-line">ใช้ลูปซ้อนสามชั้นไล่ทุกแบบที่เป็นไปได้ (6 × 6 = 36 แบบ) นับว่าผลรวมแต่ละค่าเกิดได้กี่แบบ แล้ววาดเป็นกราฟแท่งด้วยตัวอักษร</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_6.py</span></div><pre class="source-code"><code><span class="tok-fn">print</span>(<span class="tok-str">"ผลรวม  แบบ  โอกาส"</span>)
+<span class="tok-kw">for</span> total <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">2</span>, <span class="tok-num">13</span>):
+    ways = <span class="tok-num">0</span>
+    <span class="tok-kw">for</span> a <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">7</span>):
+        <span class="tok-kw">for</span> b <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">7</span>):
+            <span class="tok-kw">if</span> a + b == total:
+                ways += <span class="tok-num">1</span>
+    percent = ways / <span class="tok-num">36</span> * <span class="tok-num">100</span>
+    <span class="tok-fn">print</span>(<span class="tok-str">f"{total:&gt;4}  {ways:&gt;3}  {percent:5.1f}%  "</span> + <span class="tok-str">"■"</span> * ways)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์</span><pre>ผลรวม  แบบ  โอกาส
+   2    1    2.8%  ■
+   3    2    5.6%  ■■
+   4    3    8.3%  ■■■
+   5    4   11.1%  ■■■■
+   6    5   13.9%  ■■■■■
+   7    6   16.7%  ■■■■■■
+   8    5   13.9%  ■■■■■
+   9    4   11.1%  ■■■■
+  10    3    8.3%  ■■■
+  11    2    5.6%  ■■
+  12    1    2.8%  ■</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>ลูปนอกเลือกผลรวมที่สนใจ (2 ถึง 12) แล้วตั้ง <code>ways = 0</code> ใหม่ทุกครั้ง</li><li>ลูป <code>a</code> และ <code>b</code> ไล่หน้าลูกเต๋าทั้งสองลูกครบ 36 คู่ นับเฉพาะคู่ที่รวมได้ <code>total</code></li><li><code>&quot;■&quot; * ways</code> สร้างแท่งกราฟ จะเห็นว่า 7 ออกบ่อยสุด (6 แบบ) ส่วน 2 กับ 12 ออกยากสุด</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.7</span>แกะเลขทีละหลัก: กลับหลังและตรวจพาลินโดรม</h4>
+    <p class="concept-line"><code>% 10</code> ได้หลักสุดท้าย <code>// 10</code> ตัดหลักสุดท้ายทิ้ง ใช้ while วนจนตัวเลขเหลือ 0 โดยไม่ต้องรู้ว่าตัวเลขมีกี่หลัก</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_7.py</span></div><pre class="source-code"><code>n = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"ตัวเลข: "</span>))
+original = n
+reverse = <span class="tok-num">0</span>
+digit_sum = <span class="tok-num">0</span>
+
+<span class="tok-kw">while</span> n &gt; <span class="tok-num">0</span>:
+    digit = n % <span class="tok-num">10</span>
+    reverse = reverse * <span class="tok-num">10</span> + digit
+    digit_sum += digit
+    n = n // <span class="tok-num">10</span>
+    <span class="tok-fn">print</span>(<span class="tok-str">f"  ดึง {digit} ออกมา -&gt; กลับหลังได้ {reverse:&lt;6} เหลือ {n}"</span>)
+
+<span class="tok-fn">print</span>(<span class="tok-str">f"กลับหลัง = {reverse}, ผลรวมเลขโดด = {digit_sum}"</span>)
+<span class="tok-kw">if</span> original == reverse:
+    <span class="tok-fn">print</span>(<span class="tok-str">"เป็นพาลินโดรม (อ่านหน้า-หลังเหมือนกัน)"</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"ไม่เป็นพาลินโดรม"</span>)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</span><pre>ตัวเลข: <b class="stdin">12321</b>
+  ดึง 1 ออกมา -&gt; กลับหลังได้ 1      เหลือ 1232
+  ดึง 2 ออกมา -&gt; กลับหลังได้ 12     เหลือ 123
+  ดึง 3 ออกมา -&gt; กลับหลังได้ 123    เหลือ 12
+  ดึง 2 ออกมา -&gt; กลับหลังได้ 1232   เหลือ 1
+  ดึง 1 ออกมา -&gt; กลับหลังได้ 12321  เหลือ 0
+กลับหลัง = 12321, ผลรวมเลขโดด = 9
+เป็นพาลินโดรม (อ่านหน้า-หลังเหมือนกัน)</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>เก็บค่าเดิมไว้ใน <code>original</code> ก่อน เพราะในลูป <code>n</code> จะถูกหั่นจนเหลือ 0</li><li><code>reverse * 10 + digit</code> เลื่อนตัวเลขเดิมไปทางซ้ายหนึ่งหลักแล้วเติมหลักใหม่ต่อท้าย</li><li>บรรทัด print ในลูปช่วยให้เห็นค่าตัวแปรทุกรอบ เป็นวิธี debug ลูปที่ดีมาก</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.8</span>ลำดับ Collatz (3n + 1): ตัวเลขที่เดาทางไม่ได้</h4>
+    <p class="concept-line">ถ้าเป็นเลขคู่ให้หาร 2 ถ้าเป็นเลขคี่ให้คูณ 3 บวก 1 ทำซ้ำจนได้ 1 นักคณิตศาสตร์เชื่อว่าทุกเลขจะถึง 1 เสมอแต่ยังพิสูจน์ไม่ได้ เราไม่รู้จำนวนรอบล่วงหน้า จึงต้องใช้ while</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_8.py</span></div><pre class="source-code"><code>n = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"เริ่มที่: "</span>))
+steps = <span class="tok-num">0</span>
+peak = n
+path = <span class="tok-fn">str</span>(n)
+
+<span class="tok-kw">while</span> n != <span class="tok-num">1</span>:
+    <span class="tok-kw">if</span> n % <span class="tok-num">2</span> == <span class="tok-num">0</span>:
+        n = n // <span class="tok-num">2</span>
+    <span class="tok-kw">else</span>:
+        n = <span class="tok-num">3</span> * n + <span class="tok-num">1</span>
+    steps += <span class="tok-num">1</span>
+    <span class="tok-kw">if</span> n &gt; peak:
+        peak = n
+    path += <span class="tok-str">" -&gt; "</span> + <span class="tok-fn">str</span>(n)
+
+<span class="tok-fn">print</span>(path)
+<span class="tok-fn">print</span>(<span class="tok-str">f"ใช้ {steps} ก้าว เคยพุ่งขึ้นไปสูงสุดถึง {peak}"</span>)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</span><pre>เริ่มที่: <b class="stdin">7</b>
+7 -&gt; 22 -&gt; 11 -&gt; 34 -&gt; 17 -&gt; 52 -&gt; 26 -&gt; 13 -&gt; 40 -&gt; 20 -&gt; 10 -&gt; 5 -&gt; 16 -&gt; 8 -&gt; 4 -&gt; 2 -&gt; 1
+ใช้ 16 ก้าว เคยพุ่งขึ้นไปสูงสุดถึง 52</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>เงื่อนไข <code>n != 1</code> ทำให้ลูปจบเองเมื่อถึง 1</li><li>ในลูปทำสามงานพร้อมกัน: คำนวณค่าใหม่ นับก้าว และจำค่าสูงสุด (แบบเดียวกับการหาค่ามากสุด)</li><li><code>path</code> สะสมเป็นข้อความด้วย <code>+=</code> เหมือนการสะสมผลรวม แค่เปลี่ยนจากบวกเลขเป็นต่อข้อความ</li><li>ลองเปลี่ยนเป็น 27 จะใช้ 111 ก้าวและพุ่งไปถึง 9232</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.9</span>หาจำนวนเฉพาะ: while ซ้อนใน for พร้อม break</h4>
+    <p class="concept-line">จำนวนเฉพาะคือเลขที่หารลงตัวได้แค่ 1 กับตัวเอง ทดลองหารด้วย 2, 3, 4, ... ถ้าเจอตัวที่หารลงตัวก็หยุดทันที ไม่ต้องลองต่อ</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_9.py</span></div><pre class="source-code"><code>count = <span class="tok-num">0</span>
+<span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">2</span>, <span class="tok-num">101</span>):
+    is_prime = <span class="tok-const">True</span>
+    d = <span class="tok-num">2</span>
+    <span class="tok-kw">while</span> d * d &lt;= n:
+        <span class="tok-kw">if</span> n % d == <span class="tok-num">0</span>:
+            is_prime = <span class="tok-const">False</span>
+            <span class="tok-kw">break</span>
+        d += <span class="tok-num">1</span>
+    <span class="tok-kw">if</span> is_prime:
+        <span class="tok-fn">print</span>(<span class="tok-str">f"{n:&gt;3}"</span>, end=<span class="tok-str">""</span>)
+        count += <span class="tok-num">1</span>
+        <span class="tok-kw">if</span> count % <span class="tok-num">10</span> == <span class="tok-num">0</span>:
+            <span class="tok-fn">print</span>()
+
+<span class="tok-fn">print</span>()
+<span class="tok-fn">print</span>(<span class="tok-str">f"จำนวนเฉพาะตั้งแต่ 2 ถึง 100 มีทั้งหมด {count} ตัว"</span>)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์</span><pre>  2  3  5  7 11 13 17 19 23 29
+ 31 37 41 43 47 53 59 61 67 71
+ 73 79 83 89 97
+จำนวนเฉพาะตั้งแต่ 2 ถึง 100 มีทั้งหมด 25 ตัว</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li><code>is_prime = True</code> คือสมมติไว้ก่อนว่าเป็นจำนวนเฉพาะ ถ้าเจอตัวหารลงตัวค่อยเปลี่ยนเป็น False (เรียกว่าตัวแปร flag)</li><li>ลองหารแค่ถึง <code>d * d &lt;= n</code> ก็พอ เพราะถ้า n มีตัวหารที่ใหญ่กว่ารากที่สองก็ต้องมีคู่ที่เล็กกว่าอยู่แล้ว</li><li><code>break</code> ออกจาก while ด้านในเท่านั้น ลูป for ด้านนอกยังทำเลขถัดไปต่อ</li><li><code>count % 10 == 0</code> ขึ้นบรรทัดใหม่ทุก 10 ตัว ผลจึงเป็นตารางสวยงาม</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.10</span>ออมเงินกี่เดือนถึงเป้า (พร้อมแถบความคืบหน้า)</h4>
+    <p class="concept-line">ฝากเงินทุกเดือนและได้ดอกเบี้ยทบต้น ไม่รู้ว่าต้องกี่เดือน จึงวน while จนยอดเงินถึงเป้า และแสดงแถบความคืบหน้าทุก 3 เดือน</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_10.py</span></div><pre class="source-code"><code>goal = <span class="tok-fn">float</span>(<span class="tok-fn">input</span>(<span class="tok-str">"เป้าหมาย (บาท): "</span>))
+monthly = <span class="tok-fn">float</span>(<span class="tok-fn">input</span>(<span class="tok-str">"ฝากเดือนละ (บาท): "</span>))
+rate = <span class="tok-num">0.5</span> / <span class="tok-num">100</span>          <span class="tok-com"># ดอกเบี้ย 0.5% ต่อเดือน</span>
+
+balance = <span class="tok-num">0</span>
+month = <span class="tok-num">0</span>
+<span class="tok-kw">while</span> balance &lt; goal:
+    month += <span class="tok-num">1</span>
+    balance += monthly
+    balance += balance * rate
+    <span class="tok-kw">if</span> month % <span class="tok-num">3</span> == <span class="tok-num">0</span> <span class="tok-kw">or</span> balance &gt;= goal:
+        filled = <span class="tok-fn">int</span>(balance / goal * <span class="tok-num">20</span>)
+        <span class="tok-kw">if</span> filled &gt; <span class="tok-num">20</span>:
+            filled = <span class="tok-num">20</span>
+        bar = <span class="tok-str">"#"</span> * filled + <span class="tok-str">"."</span> * (<span class="tok-num">20</span> - filled)
+        <span class="tok-fn">print</span>(<span class="tok-str">f"เดือน {month:&gt;2} [{bar}] {balance:&gt;10,.2f}"</span>)
+
+<span class="tok-fn">print</span>(<span class="tok-str">f"ถึงเป้าในเดือนที่ {month} ได้ดอกเบี้ยรวม {balance - monthly * month:,.2f} บาท"</span>)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</span><pre>เป้าหมาย (บาท): <b class="stdin">30000</b>
+ฝากเดือนละ (บาท): <b class="stdin">2500</b>
+เดือน  3 [#####...............]   7,575.25
+เดือน  6 [##########..........]  15,264.70
+เดือน  9 [###############.....]  23,070.07
+เดือน 12 [####################]  30,993.10
+ถึงเป้าในเดือนที่ 12 ได้ดอกเบี้ยรวม 993.10 บาท</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li>แต่ละรอบคือหนึ่งเดือน: ฝากเงิน แล้วคิดดอกเบี้ยจากยอดทั้งหมด (ดอกเบี้ยจึงงอกจากดอกเบี้ยเดิมด้วย)</li><li>แสดงผลเฉพาะทุก 3 เดือนและเดือนสุดท้าย ด้วย <code>month % 3 == 0 or balance &gt;= goal</code></li><li>แถบความคืบหน้ายาว 20 ช่อง: <code>#</code> คือส่วนที่ได้แล้ว <code>.</code> คือส่วนที่เหลือ</li><li><code>:,.2f</code> ใส่จุลภาคคั่นหลักพันและทศนิยม 2 ตำแหน่ง</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.11</span>ตู้กดน้ำอัตโนมัติ: while True กับเมนู</h4>
+    <p class="concept-line">โปรแกรมที่มีเมนูให้เลือกซ้ำไปเรื่อย ๆ นิยมใช้ <code>while True:</code> (วนตลอดไป) แล้วใช้ <code>break</code> ออกเมื่อผู้ใช้เลือกจบ ตอนจบให้ทอนเงินด้วยเหรียญน้อยที่สุด</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_11.py</span></div><pre class="source-code"><code><span class="tok-const">PRICE</span> = <span class="tok-num">15</span>
+balance = <span class="tok-num">0</span>
+
+<span class="tok-kw">while</span> <span class="tok-const">True</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">f"[เงินในตู้ {balance} บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ {PRICE} บาท  0) รับเงินทอน"</span>)
+    choice = <span class="tok-fn">input</span>(<span class="tok-str">"เลือก: "</span>)
+    <span class="tok-kw">if</span> choice == <span class="tok-str">"0"</span>:
+        <span class="tok-kw">break</span>
+    <span class="tok-kw">elif</span> choice == <span class="tok-str">"1"</span>:
+        coin = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"  หยอดเหรียญกี่บาท: "</span>))
+        <span class="tok-kw">if</span> coin == <span class="tok-num">1</span> <span class="tok-kw">or</span> coin == <span class="tok-num">2</span> <span class="tok-kw">or</span> coin == <span class="tok-num">5</span> <span class="tok-kw">or</span> coin == <span class="tok-num">10</span>:
+            balance += coin
+        <span class="tok-kw">else</span>:
+            <span class="tok-fn">print</span>(<span class="tok-str">"  ตู้ไม่รับเหรียญนี้"</span>)
+    <span class="tok-kw">elif</span> choice == <span class="tok-str">"2"</span>:
+        <span class="tok-kw">if</span> balance &gt;= <span class="tok-const">PRICE</span>:
+            balance -= <span class="tok-const">PRICE</span>
+            <span class="tok-fn">print</span>(<span class="tok-str">"  ได้น้ำ 1 ขวด ขอบคุณครับ"</span>)
+        <span class="tok-kw">else</span>:
+            <span class="tok-fn">print</span>(<span class="tok-str">f"  เงินไม่พอ ขาดอีก {PRICE - balance} บาท"</span>)
+    <span class="tok-kw">else</span>:
+        <span class="tok-fn">print</span>(<span class="tok-str">"  ไม่มีเมนูนี้"</span>)
+
+<span class="tok-fn">print</span>(<span class="tok-str">f"ทอนเงิน {balance} บาท"</span>)
+<span class="tok-kw">for</span> coin <span class="tok-kw">in</span> [<span class="tok-num">10</span>, <span class="tok-num">5</span>, <span class="tok-num">2</span>, <span class="tok-num">1</span>]:
+    count = <span class="tok-num">0</span>
+    <span class="tok-kw">while</span> balance &gt;= coin:
+        balance -= coin
+        count += <span class="tok-num">1</span>
+    <span class="tok-kw">if</span> count &gt; <span class="tok-num">0</span>:
+        <span class="tok-fn">print</span>(<span class="tok-str">f"  เหรียญ {coin} บาท x {count}"</span>)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</span><pre>[เงินในตู้ 0 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">1</b>
+  หยอดเหรียญกี่บาท: <b class="stdin">10</b>
+[เงินในตู้ 10 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">2</b>
+  เงินไม่พอ ขาดอีก 5 บาท
+[เงินในตู้ 10 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">1</b>
+  หยอดเหรียญกี่บาท: <b class="stdin">3</b>
+  ตู้ไม่รับเหรียญนี้
+[เงินในตู้ 10 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">1</b>
+  หยอดเหรียญกี่บาท: <b class="stdin">5</b>
+[เงินในตู้ 15 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">1</b>
+  หยอดเหรียญกี่บาท: <b class="stdin">2</b>
+[เงินในตู้ 17 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">1</b>
+  หยอดเหรียญกี่บาท: <b class="stdin">1</b>
+[เงินในตู้ 18 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">9</b>
+  ไม่มีเมนูนี้
+[เงินในตู้ 18 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">2</b>
+  ได้น้ำ 1 ขวด ขอบคุณครับ
+[เงินในตู้ 3 บาท] 1) หยอดเหรียญ  2) ซื้อน้ำ 15 บาท  0) รับเงินทอน
+เลือก: <b class="stdin">0</b>
+ทอนเงิน 3 บาท
+  เหรียญ 2 บาท x 1
+  เหรียญ 1 บาท x 1</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li><code>while True:</code> ไม่มีวันเป็นเท็จ ทางออกเดียวคือ <code>break</code> เมื่อเลือก 0</li><li>if / elif / else ในลูปแยกงานตามเมนู ใส่ตัวเลือกผิดก็แค่แจ้งเตือนแล้ววนกลับมาถามใหม่</li><li>การทอนเงินใช้ for วนเหรียญจากใหญ่ไปเล็ก และ while ด้านในหักเหรียญนั้นซ้ำจนหักไม่ได้แล้ว</li><li>ชื่อตัวแปรตัวใหญ่อย่าง <code>PRICE</code> เป็นธรรมเนียมบอกว่าเป็นค่าคงที่ ไม่ควรเปลี่ยนในโปรแกรม</li></ol></div>
+  </div>
+<div class="source-example">
+    <h4><span class="ex-num">ตัวอย่าง 5.12</span>แข่งวิ่งเต่ากับกระต่าย (จำลองด้วยเลขสุ่ม)</h4>
+    <p class="concept-line">เต่าเดินช้าแต่ไม่หยุด กระต่ายวิ่งเร็วแต่ชอบแอบหลับ ใช้ while จำลองการแข่งทีละรอบจนมีคนถึงเส้นชัย และวาดสนามแข่งด้วยตัวอักษร</p>
+    
+    <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_12.py</span></div><pre class="source-code"><code><span class="tok-kw">import</span> random
+random.<span class="tok-fn">seed</span>(<span class="tok-num">9</span>)       <span class="tok-com"># ล็อกเลขสุ่ม ให้รันกี่ครั้งก็ได้ผลเดิม</span>
+
+<span class="tok-const">FINISH</span> = <span class="tok-num">20</span>
+turtle = <span class="tok-num">0</span>
+rabbit = <span class="tok-num">0</span>
+round_no = <span class="tok-num">0</span>
+
+<span class="tok-kw">while</span> turtle &lt; <span class="tok-const">FINISH</span> <span class="tok-kw">and</span> rabbit &lt; <span class="tok-const">FINISH</span>:
+    round_no += <span class="tok-num">1</span>
+    turtle += random.<span class="tok-fn">randint</span>(<span class="tok-num">1</span>, <span class="tok-num">3</span>)
+    <span class="tok-kw">if</span> random.<span class="tok-fn">randint</span>(<span class="tok-num">1</span>, <span class="tok-num">10</span>) &lt;= <span class="tok-num">4</span>:
+        nap = <span class="tok-str">" (zzz หลับ)"</span>
+    <span class="tok-kw">else</span>:
+        rabbit += random.<span class="tok-fn">randint</span>(<span class="tok-num">2</span>, <span class="tok-num">5</span>)
+        nap = <span class="tok-str">""</span>
+    <span class="tok-fn">print</span>(<span class="tok-str">f"รอบ {round_no:&gt;2}"</span>)
+    <span class="tok-fn">print</span>(<span class="tok-str">"  เต่า    |"</span> + <span class="tok-str">"-"</span> * <span class="tok-fn">min</span>(turtle, <span class="tok-const">FINISH</span>) + <span class="tok-str">"T"</span> + <span class="tok-str">" "</span> * (<span class="tok-const">FINISH</span> - <span class="tok-fn">min</span>(turtle, <span class="tok-const">FINISH</span>)) + <span class="tok-str">"| "</span> + <span class="tok-fn">str</span>(turtle))
+    <span class="tok-fn">print</span>(<span class="tok-str">"  กระต่าย |"</span> + <span class="tok-str">"-"</span> * <span class="tok-fn">min</span>(rabbit, <span class="tok-const">FINISH</span>) + <span class="tok-str">"R"</span> + <span class="tok-str">" "</span> * (<span class="tok-const">FINISH</span> - <span class="tok-fn">min</span>(rabbit, <span class="tok-const">FINISH</span>)) + <span class="tok-str">"| "</span> + <span class="tok-fn">str</span>(rabbit) + nap)
+
+<span class="tok-kw">if</span> turtle &gt;= <span class="tok-const">FINISH</span> <span class="tok-kw">and</span> rabbit &gt;= <span class="tok-const">FINISH</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"เข้าเส้นชัยพร้อมกัน เสมอ!"</span>)
+<span class="tok-kw">elif</span> turtle &gt;= <span class="tok-const">FINISH</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"เต่าชนะ! ช้า ๆ ได้พร้าเล่มงาม"</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"กระต่ายชนะ!"</span>)</code></pre></div></div><div class="source-output"><span>ผลลัพธ์</span><pre>รอบ  1
+  เต่า    |--T                  | 2
+  กระต่าย |----R                | 4
+รอบ  2
+  เต่า    |----T                | 4
+  กระต่าย |----R                | 4 (zzz หลับ)
+รอบ  3
+  เต่า    |-----T               | 5
+  กระต่าย |----R                | 4 (zzz หลับ)
+รอบ  4
+  เต่า    |-------T             | 7
+  กระต่าย |---------R           | 9
+รอบ  5
+  เต่า    |----------T          | 10
+  กระต่าย |---------R           | 9 (zzz หลับ)
+รอบ  6
+  เต่า    |------------T        | 12
+  กระต่าย |-----------R         | 11
+รอบ  7
+  เต่า    |---------------T     | 15
+  กระต่าย |--------------R      | 14
+รอบ  8
+  เต่า    |------------------T  | 18
+  กระต่าย |-------------------R | 19
+รอบ  9
+  เต่า    |-------------------T | 19
+  กระต่าย |-------------------R | 19 (zzz หลับ)
+รอบ 10
+  เต่า    |--------------------T| 20
+  กระต่าย |-------------------R | 19 (zzz หลับ)
+เต่าชนะ! ช้า ๆ ได้พร้าเล่มงาม</pre></div></div>
+    <div class="walkthrough"><strong>อธิบาย</strong><ol><li><code>random.randint(1, 3)</code> สุ่มจำนวนเต็ม 1 ถึง 3 (เรื่องโมดูลอยู่บทที่ 11) ส่วน <code>random.seed(9)</code> ทำให้ได้ลำดับสุ่มเดิมทุกครั้ง ลบบรรทัดนี้ออกแล้วรันใหม่จะได้การแข่งขันไม่ซ้ำกัน</li><li>เงื่อนไข <code>turtle &lt; FINISH and rabbit &lt; FINISH</code> วนต่อตราบที่ยังไม่มีใครถึงเส้นชัย</li><li>กระต่ายมีโอกาสหลับ 4 ใน 10 รอบ (<code>randint(1, 10) &lt;= 4</code>) รอบที่หลับจะไม่ขยับ</li><li><code>min(turtle, FINISH)</code> กันไม่ให้ตัววิ่งทะลุเส้นชัยในภาพ และ <code>&quot; &quot; * (...)</code> เติมช่องว่างให้เส้นชัย <code>|</code> ตรงกัน</li></ol></div>
+  </div>
       </section>
       <section class="chapter-end" id="chapter-exercises" aria-labelledby="end-heading">
         <h2 id="end-heading">แบบฝึกหัดท้ายบท</h2>
@@ -261,6 +594,121 @@ PIN: <b class="stdin">1234</b>
         <p class="password-message" aria-live="polite"></p>
       </form>
       <div class="answer-content" hidden data-enc="SsLPfUfmfhUyRLHVtdDzxCCAa2BXHmUxAqw/FDFDkezo6L2gCIocpMq/rFSsAy9nkC7UbZr/fQ7swrpCJELCdb2yld41TKxxvNv9lRDre6HKR0aN0G7t5s9Si+ioeShKFJdwwQy704IRhnfrd2efMtzs0pkScmzq0vpf2r0O7y+z1jEOdeCuxWpvlVSSDARCU75YZCdW2H8DZp2ZGzSlg4BNww72NiNnRtEFn9dQTLZxcERA6DszJhiE3FlJDtk/E3Xe+oYTwNkd9w4XL9wgwvmzSCs2AnjEAhGEag1AuPSVe1U0BOQSI6axLgCpEuNyWZu+NCVNUh3Y6iQewVNOXCyFB130DeSWWt/LVhmzW+6JrhZhObyS5E3rcJv3Kq9AiJNX+LzZCBlMT7jnFUnsIYCuHEDG7+LeqO7oRpOVm5VNlUJwyFefQLWUVPNl8Maeuje5N2sqvR+hqZPP/4xxYAz9DZQ+4r8xVopgx+oQ6XpuzKTyBeR6nI23u2ScOjYDKDbO6N3/S5f1gpWmwnxS7feGAm1w5HLFPbiJAQoPzFA6JbhTBV368hizm62GV9bYr4oDxEWafoDS8KnptcgfXgRb51Q5GS2KtxBzVjlqmGxHGRIo52iZnV/1/9nwgA9jhsGJYk6c8AQ0JaSV9/NJ/tVtRTLv4tfvgLumN+T4TF0N8kf3eC4tEsFl+RdGv0HxXcwlBdC8LWl3hZ7gDWqV3FZ1EtQHg+1Ols0JfelkG9IezIHjcKXB+fKe2rgheAEMmVbPsMZOe2+b50lq/VmapgPOVWLvU+2MkFiVunjyxid7TdLmlIThFhMBIFvBQUblZz794pRo9uVmty73T2UeclFOTLeqkJhgggZTvPsUoG6q7drDVR6h6D596aAKRbYUJIq87xek5DVAQkGgczi4CVnlROYpGTskhyGstYCVnHUiS+MjIYLgVoQr/CGpEBGTIAO+zzuyP+r14gZViQS44p1OMlE575gz5xnl/XT6L3vX4h7K5IETShoSKhmmsxMl9VKDLZapJjG5XSmBomywm5qq49Vgen0MACR4iJj7kyDZn2NzG74IYHP8MlypCAF3MiLC/SEZ+/IzmyexBS7slPpGiW2gDZFRibOQpoY3cQdZ+48d01DRTv8PuK0PLZuX5vuCy8Zvf3G4iy/lOZPlsvHbLoQDbo6DeFfFRPQoiXjnfsePEGkFTVJ4sMIM4c+FGPtkyLnsduUvMHofRx203tcl3ZWSx5HN9Gec4WZBol/OzxKExguam2b27lEbBwF9yPhCToB5jvKgK5zxHZS16NQr+Sz6WnmtFTIuC7gLUz7HGqFxF81VOHboxYTKByDcGSxRm9hKcglM1WbDyPedJXaRqE9Ue5mSfQOmE6QhYAYOrP/H18cKzfKb1esrxpfMXOq8o9ULUeBwVcUmNEg18ELQzRO74iIzkIhLZuRs5K1WUiSBrUbVlfwX6gHnmqMnqTDvq+TQ5EiB7f0WCZmS5PKdgZeGrI7tOABdIZPvt5I/X+igmkhNLVsEGRqDjCTEoFsP23wnKvBU8I7xObSd+ceag6td4KHEJVLO/3XOjZgCndqrcvmMPHlIPPvNf75mXh8PphS+RFLTKHxqd+2oUE5kojnH5mLlC+BayS5ouUS7HDVId4T9f+DXqzOLERrCHgjJXaEUMdBZbW/mD1k0/G5yW6IvqADDkHDWo0scN9Ks4MkxPfjrFGNubbGoZZoKwAqeocIiNv8CNU1DSllScI7QJkx24FRJ1YHrJTFGazf7rHk9vNgY9I1oQn59EMxLNTorTdz08B3Lw4Q="></div>
+    </div>
+  </article>
+<article class="end-exercise">
+    <h3><span class="exercise-id">ข้อ 5.7</span>กระดานหมากรุก<span class="level level-2">ปานกลาง</span></h3>
+    <div class="ex-body"><p>รับขนาด n แล้ววาดกระดานหมากรุก n × n สลับช่อง <code>#</code> กับ <code>.</code> โดยช่องมุมซ้ายบนเป็น <code>#</code></p></div>
+    
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>โจทย์ให้</dt><dd>ขนาด เช่น 6</dd></div><div><dt>ต้องหา</dt><dd>6 แถว แถวแรก <code># . # . # .</code> แถวถัดไปเริ่มด้วย <code>.</code> สลับกันไป</dd></div></dl><strong>วิธีคิด</strong><ol><li>ลูปนอกวนแถว ลูปในวนคอลัมน์</li><li>ช่องที่ <code>(row + col) % 2 == 0</code> เป็น <code>#</code> นอกนั้นเป็น <code>.</code></li><li>สร้างข้อความทั้งแถวด้วย <code>+=</code> แล้วพิมพ์ครั้งเดียวหลังลูปใน</li></ol></div>
+    <div class="ex-sample"><strong>ตัวอย่างผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</strong><pre>ขนาดกระดาน: <b class="stdin">6</b>
+# . # . # . 
+. # . # . # 
+# . # . # . 
+. # . # . # 
+# . # . # . 
+. # . # . #</pre></div>
+    <div class="answer-gate" data-answer-id="05.7" data-chapter="5">
+      <button class="answer-open" type="button">🔒 ใส่รหัสเพื่อดูเฉลย</button>
+      <form class="password-form" hidden>
+        <label>รหัสดูเฉลยบทที่ 5 (ใส่ครั้งเดียว เปิดได้ทุกข้อในบท)<input type="password" autocomplete="off" required></label>
+        <button class="password-submit" type="submit">เปิดเฉลย</button>
+        <p class="password-message" aria-live="polite"></p>
+      </form>
+      <div class="answer-content" hidden data-enc="8MwguGxTV59ofzLnz6lI8R/MjY5uLwqJZjNEc5qk3zS/ABRdQeSI4oHgDhVXNEtQW2hBizkCHZlcMExMPfAuTNlvXGm+vbhieEgwAzRL5aZIIK3kgtBpfP+9fEk1V/0+b50YKpj7IfyJ4Q8fOt+BNuNDgIHxXo1LTZXx4US8xcQr9G6FFI7R/Y/DMVBqh3XWJVzmFGX6LME5IB+FLd7hb48sh4zq6ulovDmwU/dR7yKwrbp1+FADTl7qPCP0lIU+x3U8Cn/BJKXMyd2yuK3pHueghVNDRuhLibgQgyTDQUz3XomxjJVcQWKNa+xfX7HzIEXHW+dYUSA9Wzw5ktIu/gzVwJxAWfVB91UT04HDHczNmuJZ/ffdRgcdE5LldZFvdNKUd94B3KkFy9lopsCLEzDMiOIxGwFrwS/gT/TvzoXk2ikAXTStFg4VhlEYcHoF15qzO+ZV7124SEgxQBs0Ve/l+KjNTHYFU41c3SQ6Bi7WcyhkD1laOK85Xxkz51UEVcEaTHk2bIPBipX6f/9/hTf4q/XJVS9CJm5DFb7udtJmdHdZSD7NFThnaA3QbiRMOLbVpmoSCmItq8UyDmgbCDUIB8LS7XzlOI7osgvuYmp9w5EBhHS1Oac8xw67omtKP2Txl0Zk359S6ArhcrBac+kSjVfQQYTHeoOUVSaFchhZaR5fPnWAXY/R97Kj4LmuoDnPMJDilr0LH7A6aAd6OgKAeP09oQHTEn+lBv9ZuFkGIc3gjptAizt3ezfAAwRwG9//UZtmQCyFWYIqhxjAWOu73qubf7F5loFyxDQ1MfcSF+fCQ8mJDmxsDRVDZtBQ73O/eu30ZvSnaZlbbdnKJpN/Vrc/eRURivLAhMXhNDp4q+Dhb6mQmuhB76KwN9DQN2qucrWmO9GVMyBEFZU69Jg0BGFVOO39BSilTNUW5MCEl8aArGFiSYw25OaMDD2Co1RMAv0d8nYLqUWtVSoPl3E5YC86ciEpRs3e7N0Vii1qWFWP0+dAz1yN2fBM5n69HGo2PzSIR1KnioagwsvGaTHh5zUD+/m1388YzlT0AjjdLQCV0Y0QEYPxLyJVaNdKRQPa0ZMc2s+7HWNC93gt7Wy69U1daGsbCZ+YCIEZDqVKxcNWfRuAw+2siVDNcmqgaPxkJdqG9LZ7aCcmSG7kLsNpLtWmVopPlmwFYxSPOkpunhbT60WrMyTk2e9wrlNizvciJwo3ch8PIQ9+BR+PExkA/bYZ0QE2BV0rDFt8NohHJ+AaLY2fy1gdNOMf3eULp1hLUVdTUoodx9QyMhE0SACUV50ux1NuBxXuR05fReTwoVzYHBEPGcGB0gzEx4qhHiHSCp+gb7ccMLtaMje01QUT1RD+i0Xwsq/nhx8baoqvIU51yzgDl7lNP2pQ5HBET1fyahVTbg7YfnuMqI2411np7NJwhWUMmTnYLD5tfBXwEhSpDDj+E2JFjTJx+8BlU1k+BzoOOnh9bEFEPx/MjYEC98c56MCVVqZTjymLjkwjB2Kuh5zDAbfUALz54kufLArLEOK5UrkHc+uQWiDG/UEvgnqFzCxCz4R0uk6S0UQahRZzbgVp7rVYEX1V8Q5OnElR5nnY8kjdDKJrnGuGZeI5WVGtV0IBUkYvoUJig2h5cEJlqQ+kbQGZpAhRI2S2ORJV1StdakvIcbevLMVVGuHmd9x3qToIkd6wUCq/xco12JmAuqCuv6usoN/27jZ1DY4TI/rhmTtIN3GejQssfigCz1iEwfcuopVfEV+sOv+4U4jcJIZo5lAzOX0EYx69ddAVkw5uthnvGeHhG27FjPCKciJkLe9coOKJT0kLo/aym7zTPiSrL60kl537qRFBl8tWB9gNMVQT2WmYdSRBdsT3LoB1UjtMgiaBZcFu20ILmFRhvmWSJQx59BgZkreMDyYzIG8z9koMrSsVTkgNh5nhJuAiCIVPKIWPKvzwiwQ8D5/DT0HsP+8sidBDEEMiJYTndiEWJkU4BQNXEK71gw=="></div>
+    </div>
+  </article>
+<article class="end-exercise">
+    <h3><span class="exercise-id">ข้อ 5.8</span>รากดิจิทัล (digital root)<span class="level level-2">ปานกลาง</span></h3>
+    <div class="ex-body"><p>รับจำนวนเต็มบวก แล้วบวกเลขโดดทุกหลักเข้าด้วยกัน ถ้าผลยังมีมากกว่า 1 หลักให้บวกเลขโดดซ้ำ จนเหลือหลักเดียว แสดงทุกขั้น</p></div>
+    
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>โจทย์ให้</dt><dd>ตัวเลข เช่น 98765</dd></div><div><dt>ต้องหา</dt><dd><code>98765 -&gt; 35 -&gt; 8</code> และ <code>รากดิจิทัล = 8</code></dd></div></dl><strong>วิธีคิด</strong><ol><li>ลูปนอก <code>while n &gt;= 10</code> ทำจนเหลือหลักเดียว</li><li>ลูปในใช้ <code>% 10</code> และ <code>// 10</code> บวกเลขโดด</li><li>สะสมข้อความเส้นทางด้วย <code>+=</code></li></ol></div>
+    <div class="ex-sample"><strong>ตัวอย่างผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</strong><pre>ตัวเลข: <b class="stdin">98765</b>
+98765 -&gt; 35 -&gt; 8
+รากดิจิทัล = 8</pre></div>
+    <div class="answer-gate" data-answer-id="05.8" data-chapter="5">
+      <button class="answer-open" type="button">🔒 ใส่รหัสเพื่อดูเฉลย</button>
+      <form class="password-form" hidden>
+        <label>รหัสดูเฉลยบทที่ 5 (ใส่ครั้งเดียว เปิดได้ทุกข้อในบท)<input type="password" autocomplete="off" required></label>
+        <button class="password-submit" type="submit">เปิดเฉลย</button>
+        <p class="password-message" aria-live="polite"></p>
+      </form>
+      <div class="answer-content" hidden data-enc="+rziLKMre6gkt6QkpEpSbDscapuPGel+rJHgupXAE0LozljNwveOSGuSIWLWz+ONInHBiN0nHErCXSHeS9MhskTDjCRr8Ga4n2aBYM9BviOGIIibJXt8GGZiIj9KDQ9rl0QUY+61yrH0hDrim2JUAGxR0glrF9fZkMRCqMc/yW+DGmfMizmgQJDNHm1EgDhdZM/m87GmkASppEVarMTDhc7cv8DtxGB/tdVb2WzPG6kD43DuHARRFetrBlPCY1/Fni1rm1phVGomDWagd4ttJNwRPOOoHFI4uhsvAzdK41wVffFcGlOHh4vKwrM4RtKk5+nRvMMB0otYtAB90bzxYr9BE3u3LhTwTHMVkEsodqhQo//vbAaZIkhtRY7pR0XpAyeakEfeubF2kK0KbiQDQVmFamqJXJBk90BJbOaBTjyqZaMUwtLgE4BNv5c6mVsiuSh2bgOrx1lkdmJ1iQge/45/eW25w8OxLjasWafrZj+Pz9SLUAr+TIpkjud+DlTb/9+S3d/AL+PZNAtvDsyiW+fLy3teKdUEpdQsHL1Mi85Kqlxw5AtVjK2pIoCYf0HOusJquBRenK4LHNw1YImUaBOg246sK5uuIBZvjobNYjIhW8eD1JaVGidjjV4uS/TiVZnubDB3CMCtjQxkIt3UY1fyAzxQsPMtxKQfalET+NN2jyqBKPegvH3+yUJ042r6kzL1XMrSa7pSnFRRQSLd6pkVXCLVoe5aNnl+zSFAhURPbQiJ+8GnlaTZtfV9cAaSu1b2F39S7mNlYWrJ46cE6YZyLSTEMAhKNTPHC0lK1xM6WAxGZsAZhuvU6jOtA62tYdleyJ/3AvaMilqlAhXkC7ENcYT8PyqJlRcDCiRs3/QQep3VceBdblakEo/y58wAAiMVU+23BOX0j/rjO/lFRkajMgls3UfrJPGddPYACSOwmhl1w/XuYQQsCZaOnFQRJUB//IuwODki7T4m5+DXVfAOXgHycabLneENzcwgJsTReCZWTRE54rj1GeCYE3PMCSBeOWdPek4UtRet6wOR1IFitshwC7+no/K1tR+uzFl6kNfaUJY8CINCGGOmgYDy2U4fOL/1Cv/fKp7HJ1e6dUAzfrZANnU9MyXW1xd8x3FC4X+UxwHcb+My0MlIB14Jse7b/c7kLUCmJ/fB0CEFSPwV+KtS+hj/begqDLiCPHV+1OySpzE0rigqSCBUi9UtSl/F9OBDe49BjUlr2adyvIdJliYVM+3SOY8DMN5rjQY7iOYS6r6oAzu5gwNr5VA7Il2ET5iAD1vPIFsPNSQsFzi+yq4uyfdZ5q0mSB1NtpqPXYwF7U0xms7nZaPwm6zJ18Hxg+XisXXUAdhtRUKCtbXxjDe0YwkeHAlICTqoJJGlzlimf3sCAyekKBBrdvBSyBEZi5mY73araIZZ3p3VFrUjdIUv9YC2hF9jYKL5FUVa14YLQ/go23FjQfEMXyLMdHvtJfnyYmmrzhtFJLZtRfT2Zsa6CU5RKVM9Co8qOeCW0zFKD8p1hS2jFPxXqwCVbeJWXLOLDQWOHJ1RGvwV6IAi4pJ9fJ9OdgbjYc7+9G+xlCwEhyXyiilVVwQKWf3heR+3fBXNltD5xaQvkMTvIlalLR0IWB8OzbNkXMV35pbJKB8gsMAfJVtFYRbVY4S9/5jM6g58WkLDQlXKLzlPFc/nUMcJnsHYQHEtnx4st8+01HlIL49GELX3T/xEsyK+eBRbeROevc7W1mkyhwVD45j6wnO8VZhjtiXtV4ZeJkMXg9mbMfBopNvJU9htkF4T5AkdbhwGK8+IDBnGnMiaMmezK8zTVQhAYdeZcucauV0LprM23YOS8+pAcKiKZllj6ZUkKBp+kLaE1Fs9V0CO98wN58qR"></div>
+    </div>
+  </article>
+<article class="end-exercise">
+    <h3><span class="exercise-id">ข้อ 5.9</span>เพชรดาว<span class="level level-3">ท้าทาย</span></h3>
+    <div class="ex-body"><p>รับความสูงครึ่งบน h แล้ววาดรูปเพชรด้วย <code>*</code> ครึ่งบนขยายจาก 1 ดวงไปจนกว้างสุด ครึ่งล่างหดกลับจนเหลือ 1 ดวง</p></div>
+    
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>โจทย์ให้</dt><dd>h เช่น 4</dd></div><div><dt>ต้องหา</dt><dd>รูปเพชร 7 แถว แถวกลางกว้าง 7 ดวง</dd></div></dl><strong>วิธีคิด</strong><ol><li>ครึ่งบน: แถวที่ i มีช่องว่าง <code>h - i</code> และดาว <code>2 * i - 1</code></li><li>ครึ่งล่าง: วน <code>range(h - 1, 0, -1)</code> ใช้สูตรเดิม</li><li>แยกเป็นสองลูปต่อกัน</li></ol></div>
+    <div class="ex-sample"><strong>ตัวอย่างผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</strong><pre>ความสูงครึ่งบน: <b class="stdin">4</b>
+   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *</pre></div>
+    <div class="answer-gate" data-answer-id="05.9" data-chapter="5">
+      <button class="answer-open" type="button">🔒 ใส่รหัสเพื่อดูเฉลย</button>
+      <form class="password-form" hidden>
+        <label>รหัสดูเฉลยบทที่ 5 (ใส่ครั้งเดียว เปิดได้ทุกข้อในบท)<input type="password" autocomplete="off" required></label>
+        <button class="password-submit" type="submit">เปิดเฉลย</button>
+        <p class="password-message" aria-live="polite"></p>
+      </form>
+      <div class="answer-content" hidden data-enc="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"></div>
+    </div>
+  </article>
+<article class="end-exercise">
+    <h3><span class="exercise-id">ข้อ 5.10</span>Collatz ที่ยาวที่สุด<span class="level level-3">ท้าทาย</span></h3>
+    <div class="ex-body"><p>ในบรรดาเลขเริ่มต้น 1 ถึง 50 เลขใดใช้จำนวนก้าวของลำดับ Collatz (คู่หาร 2, คี่คูณ 3 บวก 1, จนถึง 1) มากที่สุด</p></div>
+    
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>โจทย์ให้</dt><dd>ช่วงเลขเริ่มต้น 1 ถึง 50</dd></div><div><dt>ต้องหา</dt><dd><code>เริ่มที่ 27 ใช้ 111 ก้าว มากที่สุด</code></dd></div></dl><strong>วิธีคิด</strong><ol><li>ลูปนอก for วนเลขเริ่มต้น</li><li>ลูปใน while นับก้าวจนถึง 1 (ใช้ตัวแปรใหม่ ไม่แก้ตัวแปรของ for)</li><li>เทียบกับค่ามากสุดที่เจอแล้ว จำทั้งจำนวนก้าวและเลขเริ่มต้น</li></ol></div>
+    <div class="ex-sample"><strong>ตัวอย่างผลลัพธ์</strong><pre>เริ่มที่ 27 ใช้ 111 ก้าว มากที่สุด</pre></div>
+    <div class="answer-gate" data-answer-id="05.10" data-chapter="5">
+      <button class="answer-open" type="button">🔒 ใส่รหัสเพื่อดูเฉลย</button>
+      <form class="password-form" hidden>
+        <label>รหัสดูเฉลยบทที่ 5 (ใส่ครั้งเดียว เปิดได้ทุกข้อในบท)<input type="password" autocomplete="off" required></label>
+        <button class="password-submit" type="submit">เปิดเฉลย</button>
+        <p class="password-message" aria-live="polite"></p>
+      </form>
+      <div class="answer-content" hidden data-enc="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"></div>
+    </div>
+  </article>
+<article class="end-exercise">
+    <h3><span class="exercise-id">ข้อ 5.11</span>เกมหยิบไม้ 21 อัน<span class="level level-3">ท้าทาย</span></h3>
+    <div class="ex-body"><p>มีไม้ 21 อัน ผู้เล่น 1 และ 2 ผลัดกันหยิบครั้งละ 1 ถึง 3 อัน ใครหยิบอันสุดท้ายแพ้ ถ้าพิมพ์จำนวนผิดกติกา (น้อยกว่า 1, มากกว่า 3 หรือมากกว่าไม้ที่เหลือ) ให้ถามคนเดิมใหม่</p></div>
+    
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>โจทย์ให้</dt><dd>คำตอบของผู้เล่นตามลำดับ: 3, 5, 3, 2, 3, 3, 1, 3, 2, 1</dd></div><div><dt>ต้องหา</dt><dd>แสดงไม้ที่เหลือทุกตา เตือนเมื่อพิมพ์ 5 และ <code>ผู้เล่น 1 หยิบอันสุดท้าย ผู้เล่น 2 ชนะ!</code></dd></div></dl><strong>วิธีคิด</strong><ol><li>while วนตราบที่ยังมีไม้เหลือ</li><li>while ด้านในถามซ้ำจนได้จำนวนที่ถูกกติกา</li><li>สลับผู้เล่นด้วย <code>player = 3 - player</code> (1 ↔ 2)</li></ol></div>
+    <div class="ex-sample"><strong>ตัวอย่างผลลัพธ์ · ตัวที่ขีดเส้นใต้คือค่าที่ผู้ใช้พิมพ์</strong><pre>เหลือไม้ 21 อัน: |||||||||||||||||||||
+ผู้เล่น 1 หยิบกี่อัน (1-3): <b class="stdin">3</b>
+เหลือไม้ 18 อัน: ||||||||||||||||||
+ผู้เล่น 2 หยิบกี่อัน (1-3): <b class="stdin">5</b>
+  ผิดกติกา ลองใหม่
+ผู้เล่น 2 หยิบกี่อัน (1-3): <b class="stdin">3</b>
+เหลือไม้ 15 อัน: |||||||||||||||
+ผู้เล่น 1 หยิบกี่อัน (1-3): <b class="stdin">2</b>
+เหลือไม้ 13 อัน: |||||||||||||
+ผู้เล่น 2 หยิบกี่อัน (1-3): <b class="stdin">3</b>
+เหลือไม้ 10 อัน: ||||||||||
+ผู้เล่น 1 หยิบกี่อัน (1-3): <b class="stdin">3</b>
+เหลือไม้ 7 อัน: |||||||
+ผู้เล่น 2 หยิบกี่อัน (1-3): <b class="stdin">1</b>
+เหลือไม้ 6 อัน: ||||||
+ผู้เล่น 1 หยิบกี่อัน (1-3): <b class="stdin">3</b>
+เหลือไม้ 3 อัน: |||
+ผู้เล่น 2 หยิบกี่อัน (1-3): <b class="stdin">2</b>
+เหลือไม้ 1 อัน: |
+ผู้เล่น 1 หยิบกี่อัน (1-3): <b class="stdin">1</b>
+ผู้เล่น 1 หยิบอันสุดท้าย ผู้เล่น 2 ชนะ!</pre></div>
+    <div class="answer-gate" data-answer-id="05.11" data-chapter="5">
+      <button class="answer-open" type="button">🔒 ใส่รหัสเพื่อดูเฉลย</button>
+      <form class="password-form" hidden>
+        <label>รหัสดูเฉลยบทที่ 5 (ใส่ครั้งเดียว เปิดได้ทุกข้อในบท)<input type="password" autocomplete="off" required></label>
+        <button class="password-submit" type="submit">เปิดเฉลย</button>
+        <p class="password-message" aria-live="polite"></p>
+      </form>
+      <div class="answer-content" hidden data-enc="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"></div>
     </div>
   </article>
       </section>
