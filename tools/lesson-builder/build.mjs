@@ -307,11 +307,21 @@ function renderTopic([heading, detail, extra = {}], chapterNo, topicNo) {
   return `<article class="subtopic" id="topic-${topicNo}"><h3>${num} ${esc(heading)}</h3>${parts.join("")}</article>`;
 }
 
+// กล่อง "เข้าใจโจทย์" ของตัวอย่าง (ใช้เมื่อมี goal) ใช้คลาสเดียวกับกล่องในแบบฝึกหัดท้ายบท
+function exampleSpec(example) {
+  if (!example.goal) return "";
+  const facts = [["ต้องการ", example.goal], ["รับค่า", example.input], ["แสดงผล", example.output]]
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${fmt(value)}</dd></div>`).join("");
+  const think = example.think?.length ? `<strong>วิธีคิด</strong><ol>${example.think.map((item) => `<li>${fmt(item)}</li>`).join("")}</ol>` : "";
+  return `\n    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts">${facts}</dl>${think}</div>`;
+}
+
 function renderExample(example, chapterNo, exampleNo) {
   const walkthrough = `<div class="walkthrough"><strong>อธิบาย</strong><ol>${example.steps.map((step) => `<li>${fmt(step)}</li>`).join("")}</ol></div>`;
   return `<div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง ${chapterNo}.${exampleNo}</span>${esc(example.title)}</h4>
-    <p class="concept-line">${fmt(example.idea)}</p>
+    <p class="concept-line">${fmt(example.idea)}</p>${exampleSpec(example)}
     ${renderFiles(example)}
     ${runBlock(example, example.code, `example_${chapterNo}_${exampleNo}.py`, `Chapter ${chapterNo}, example ${exampleNo}`)}
     ${walkthrough}

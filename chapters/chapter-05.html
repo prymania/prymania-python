@@ -106,7 +106,8 @@ i
         <h2 id="examples-heading">ตัวอย่างโปรแกรม</h2>
         <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.1</span>สูตรคูณ</h4>
-    <p class="concept-line">ใช้ for กับ <code>range(1, 13)</code> สร้างแม่สูตรคูณที่ผู้ใช้เลือก</p>
+    <p class="concept-line">รู้จำนวนรอบแน่นอน (12 แถว) จึงใช้ for กับ <code>range</code></p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>แสดงแม่สูตรคูณของเลขที่ผู้ใช้เลือก ตั้งแต่คูณ 1 ถึงคูณ 12</dd></div><div><dt>รับค่า</dt><dd>เลขแม่สูตรคูณ 1 ค่า เช่น 7</dd></div><div><dt>แสดงผล</dt><dd>12 บรรทัด รูปแบบ <code>7 x  1 =   7</code> ไปจนถึง <code>7 x 12 =  84</code> ตัวเลขชิดขวาตรงกันเป็นคอลัมน์</dd></div></dl><strong>วิธีคิด</strong><ol><li>ทุกบรรทัดหน้าตาเหมือนกัน ต่างกันแค่ตัวคูณ 1, 2, ..., 12</li><li>ให้ตัวแปรลูปเป็นตัวคูณ แล้วคำนวณ n × ตัวคูณ ในแต่ละรอบ</li><li>รู้จำนวนรอบแน่นอน จึงใช้ for</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_1.py</span></div><pre class="source-code"><code>n = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"แม่สูตรคูณ: "</span>))
 <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">13</span>):
@@ -127,7 +128,8 @@ i
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.2</span>รับคะแนนจนกว่าจะพิมพ์ -1</h4>
-    <p class="concept-line">ไม่รู้ว่าจะมีกี่คะแนน จึงใช้ while แล้วหยุดเมื่อเจอค่าพิเศษ</p>
+    <p class="concept-line">ใช้ค่าพิเศษ (-1) เป็นสัญญาณบอกว่าข้อมูลหมดแล้ว</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>รับคะแนนนิสิตทีละคนโดยไม่รู้ล่วงหน้าว่ามีกี่คน หยุดเมื่อผู้ใช้พิมพ์ -1 แล้วสรุปผล</dd></div><div><dt>รับค่า</dt><dd>คะแนนทีละบรรทัด เช่น 70, 85, 90 แล้วปิดท้ายด้วย -1 (ค่าพิเศษที่บอกว่าจบ ไม่นับเป็นคะแนน)</dd></div><div><dt>แสดงผล</dt><dd>จำนวนคนที่กรอก และคะแนนเฉลี่ยทศนิยม 2 ตำแหน่ง เช่น <code>กรอก 3 คน เฉลี่ย 81.67</code></dd></div></dl><strong>วิธีคิด</strong><ol><li>ไม่รู้จำนวนรอบ จึงใช้ while แทน for</li><li>ต้องจำ 2 อย่างตลอดลูป: ผลรวม (total) และจำนวนคน (count)</li><li>ทุกครั้งที่ได้คะแนนที่ไม่ใช่ -1 ให้บวกเข้า total และเพิ่ม count ทีละ 1</li><li>จบลูปแล้วค่าเฉลี่ย = total / count</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_2.py</span></div><pre class="source-code"><code>total = <span class="tok-num">0</span>
 count = <span class="tok-num">0</span>
@@ -146,7 +148,8 @@ score = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span 
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.3</span>FizzBuzz: เกมนับเลขแบบมีกติกา</h4>
-    <p class="concept-line">เกมยอดฮิตในการสัมภาษณ์งานโปรแกรมเมอร์ นับ 1 ถึง 30 ถ้าหาร 3 ลงตัวพูด Fizz หาร 5 ลงตัวพูด Buzz หารทั้งคู่ลงตัวพูด FizzBuzz</p>
+    <p class="concept-line">เกมยอดฮิตในการสัมภาษณ์งานโปรแกรมเมอร์ ฝึกลูปคู่กับ if / elif</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>นับเลข 1 ถึง 30 แต่แทนบางตัวด้วยคำตามกติกา: หาร 3 ลงตัวพูด Fizz หาร 5 ลงตัวพูด Buzz หารทั้ง 3 และ 5 ลงตัวพูด FizzBuzz</dd></div><div><dt>รับค่า</dt><dd>ไม่มี (ค่ากำหนดไว้ในโค้ด)</dd></div><div><dt>แสดงผล</dt><dd>บรรทัดเดียว เช่น <code>1 2 Fizz 4 Buzz Fizz 7 ... 14 FizzBuzz ...</code> ไปจนถึง 30</dd></div></dl><strong>วิธีคิด</strong><ol><li>รู้ช่วงแน่นอน 1 ถึง 30 จึงใช้ for</li><li>แต่ละเลขต้องเลือกพูดได้อย่างเดียว จึงใช้ if / elif / else</li><li>กรณี FizzBuzz (หาร 15 ลงตัว) ต้องตรวจก่อน ไม่เช่นนั้นจะถูกจับเป็น Fizz ไปก่อน</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_3.py</span></div><pre class="source-code"><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">31</span>):
     <span class="tok-kw">if</span> n % <span class="tok-num">15</span> == <span class="tok-num">0</span>:
@@ -162,7 +165,8 @@ score = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span 
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.4</span>ต้นคริสต์มาสจากดาว</h4>
-    <p class="concept-line">ทุกแถวมีช่องว่างลดลงและดาวเพิ่มขึ้น คำนวณจำนวนของทั้งสองอย่างจากเลขแถว แล้วต่อท้ายด้วยลำต้น</p>
+    <p class="concept-line">วาดรูปด้วยลูป: หาความสัมพันธ์ระหว่างเลขแถวกับจำนวนตัวอักษร</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>วาดต้นคริสต์มาสสามเหลี่ยมจากดาว <code>*</code> ตามความสูงที่ผู้ใช้กำหนด แล้วต่อด้วยลำต้นและคำอวยพร</dd></div><div><dt>รับค่า</dt><dd>ความสูงของต้นไม้ (จำนวนแถว) เช่น 6</dd></div><div><dt>แสดงผล</dt><dd>ดาว 6 แถว (1, 3, 5, ..., 11 ดวง) จัดกึ่งกลาง ตามด้วยลำต้น <code>|||</code> 2 แถว และข้อความ <code>Merry Christmas!</code></dd></div></dl><strong>วิธีคิด</strong><ol><li>วาดทีละแถว แถวละหนึ่งรอบของลูป</li><li>สังเกตว่าแถวที่ 1, 2, 3 มีดาว 1, 3, 5 ดวง คือ 2 × แถว − 1</li><li>ช่องว่างหน้าแถวลดลงแถวละ 1 คือ ความสูง − แถว</li><li>ลำต้นและข้อความวาดหลังลูปจบ</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_4.py</span></div><pre class="source-code"><code>height = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"ความสูงของต้นไม้: "</span>))
 
@@ -187,7 +191,8 @@ Merry Christmas!</pre></div></div>
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.5</span>ตารางสูตรคูณ 9 × 9 (ลูปซ้อนลูป)</h4>
-    <p class="concept-line">ลูปนอกเลือกแถว ลูปในเดินไปทีละคอลัมน์ เมื่อลูปในจบหนึ่งรอบก็ได้หนึ่งแถว นี่คือรูปแบบ “ลูปซ้อนลูป” (nested loop)</p>
+    <p class="concept-line">ข้อมูลเป็นตาราง (แถว × คอลัมน์) จึงใช้ลูปซ้อนลูป (nested loop)</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>พิมพ์ตารางสูตรคูณ 1 ถึง 9 ครบทุกคู่ในรูปตาราง พร้อมหัวแถวและหัวคอลัมน์</dd></div><div><dt>รับค่า</dt><dd>ไม่มี (ค่ากำหนดไว้ในโค้ด)</dd></div><div><dt>แสดงผล</dt><dd>ตาราง 9 แถว × 9 คอลัมน์ ช่องที่แถว r คอลัมน์ c คือ r × c มีหัวคอลัมน์ 1 ถึง 9 และเส้นคั่น</dd></div></dl><strong>วิธีคิด</strong><ol><li>หนึ่งแถวของตาราง = หนึ่งรอบของลูปนอก</li><li>ในแต่ละแถวต้องพิมพ์ 9 ช่อง = ลูปในอีก 9 รอบ โดยพิมพ์ต่อกันในบรรทัดเดียว</li><li>พิมพ์ครบแถวแล้วค่อยขึ้นบรรทัดใหม่</li><li>จองความกว้างทุกช่องเท่ากันให้คอลัมน์ตรง</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_5.py</span></div><pre class="source-code"><code><span class="tok-fn">print</span>(<span class="tok-str">"    |"</span>, end=<span class="tok-str">""</span>)
 <span class="tok-kw">for</span> col <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">10</span>):
@@ -214,7 +219,8 @@ Merry Christmas!</pre></div></div>
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.6</span>ทอยลูกเต๋า 2 ลูก: ผลรวมไหนออกบ่อยสุด</h4>
-    <p class="concept-line">ใช้ลูปซ้อนสามชั้นไล่ทุกแบบที่เป็นไปได้ (6 × 6 = 36 แบบ) นับว่าผลรวมแต่ละค่าเกิดได้กี่แบบ แล้ววาดเป็นกราฟแท่งด้วยตัวอักษร</p>
+    <p class="concept-line">ใช้ลูปไล่ทุกกรณีที่เป็นไปได้ แล้วนับกรณีที่ตรงเงื่อนไข</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>หาว่าผลรวมของลูกเต๋า 2 ลูก (2 ถึง 12) แต่ละค่าเกิดได้กี่แบบจากทั้งหมด 36 แบบ คิดเป็นกี่เปอร์เซ็นต์</dd></div><div><dt>รับค่า</dt><dd>ไม่มี (ค่ากำหนดไว้ในโค้ด)</dd></div><div><dt>แสดงผล</dt><dd>ตาราง 11 แถว แต่ละแถวมี ผลรวม, จำนวนแบบ, เปอร์เซ็นต์ทศนิยม 1 ตำแหน่ง และแท่งกราฟ <code>■</code> ยาวตามจำนวนแบบ</dd></div></dl><strong>วิธีคิด</strong><ol><li>ทำทีละผลรวม 2 ถึง 12 (ลูปนอก) และเริ่มนับจาก 0 ทุกครั้ง</li><li>ไล่หน้าลูกเต๋าลูกแรก 1 ถึง 6 และลูกที่สอง 1 ถึง 6 ครบทุกคู่ (ลูปซ้อนอีก 2 ชั้น)</li><li>คู่ไหนบวกกันได้ผลรวมที่กำลังดู ให้นับเพิ่ม 1</li><li>โอกาส = จำนวนแบบ / 36 × 100</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_6.py</span></div><pre class="source-code"><code><span class="tok-fn">print</span>(<span class="tok-str">"ผลรวม  แบบ  โอกาส"</span>)
 <span class="tok-kw">for</span> total <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">2</span>, <span class="tok-num">13</span>):
@@ -240,7 +246,8 @@ Merry Christmas!</pre></div></div>
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.7</span>แกะเลขทีละหลัก: กลับหลังและตรวจพาลินโดรม</h4>
-    <p class="concept-line"><code>% 10</code> ได้หลักสุดท้าย <code>// 10</code> ตัดหลักสุดท้ายทิ้ง ใช้ while วนจนตัวเลขเหลือ 0 โดยไม่ต้องรู้ว่าตัวเลขมีกี่หลัก</p>
+    <p class="concept-line"><code>% 10</code> ได้หลักสุดท้าย <code>// 10</code> ตัดหลักสุดท้ายทิ้ง วนจนตัวเลขเหลือ 0</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>แยกตัวเลขออกทีละหลักจากขวาไปซ้าย เพื่อสร้างเลขกลับหลัง หาผลรวมเลขโดด และตรวจว่าเป็นพาลินโดรมหรือไม่</dd></div><div><dt>รับค่า</dt><dd>จำนวนเต็มบวก 1 ค่า เช่น 12321</dd></div><div><dt>แสดงผล</dt><dd>ค่าตัวแปรทุกรอบที่ดึงหลักออก, เลขกลับหลัง, ผลรวมเลขโดด และบอกว่าเป็นพาลินโดรม (อ่านหน้า-หลังเหมือนกัน) หรือไม่</dd></div></dl><strong>วิธีคิด</strong><ol><li>ไม่รู้ว่าตัวเลขมีกี่หลัก จึงใช้ while วนจนเลขเหลือ 0</li><li>แต่ละรอบ: ดึงหลักสุดท้ายออกมา แล้วตัดหลักนั้นทิ้งจากตัวเลข</li><li>หลักที่ดึงได้นำไปต่อท้ายเลขกลับหลัง และบวกเข้าผลรวม</li><li>จบลูปแล้วเทียบเลขกลับหลังกับเลขเดิม (ต้องเก็บเลขเดิมไว้ก่อน)</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_7.py</span></div><pre class="source-code"><code>n = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"ตัวเลข: "</span>))
 original = n
@@ -270,7 +277,8 @@ digit_sum = <span class="tok-num">0</span>
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.8</span>ลำดับ Collatz (3n + 1): ตัวเลขที่เดาทางไม่ได้</h4>
-    <p class="concept-line">ถ้าเป็นเลขคู่ให้หาร 2 ถ้าเป็นเลขคี่ให้คูณ 3 บวก 1 ทำซ้ำจนได้ 1 นักคณิตศาสตร์เชื่อว่าทุกเลขจะถึง 1 เสมอแต่ยังพิสูจน์ไม่ได้ เราไม่รู้จำนวนรอบล่วงหน้า จึงต้องใช้ while</p>
+    <p class="concept-line">ปริศนาที่ยังพิสูจน์ไม่ได้ และเป็นตัวอย่างดีของลูปที่ไม่รู้จำนวนรอบล่วงหน้า</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>เริ่มจากเลขที่ผู้ใช้ให้ ถ้าเป็นเลขคู่ให้หาร 2 ถ้าเป็นเลขคี่ให้คูณ 3 บวก 1 ทำซ้ำจนได้ 1 แล้วสรุปเส้นทาง</dd></div><div><dt>รับค่า</dt><dd>จำนวนเต็มบวก 1 ค่า เช่น 7</dd></div><div><dt>แสดงผล</dt><dd>เส้นทางทั้งหมด เช่น <code>7 -&gt; 22 -&gt; 11 -&gt; ... -&gt; 1</code> จำนวนก้าวที่ใช้ และค่าสูงสุดที่เคยไปถึง (เริ่ม 7 ได้ 16 ก้าว สูงสุด 52)</dd></div></dl><strong>วิธีคิด</strong><ol><li>ไม่รู้ว่ากี่ก้าวจะถึง 1 จึงใช้ while โดยวนตราบที่ n ยังไม่เป็น 1</li><li>แต่ละรอบเลือกสูตรตามคู่/คี่ ด้วย if / else</li><li>ระหว่างทางจำ 3 อย่าง: จำนวนก้าว, ค่าสูงสุด และเส้นทาง</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_8.py</span></div><pre class="source-code"><code>n = <span class="tok-fn">int</span>(<span class="tok-fn">input</span>(<span class="tok-str">"เริ่มที่: "</span>))
 steps = <span class="tok-num">0</span>
@@ -295,7 +303,8 @@ path = <span class="tok-fn">str</span>(n)
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.9</span>หาจำนวนเฉพาะ: while ซ้อนใน for พร้อม break</h4>
-    <p class="concept-line">จำนวนเฉพาะคือเลขที่หารลงตัวได้แค่ 1 กับตัวเอง ทดลองหารด้วย 2, 3, 4, ... ถ้าเจอตัวที่หารลงตัวก็หยุดทันที ไม่ต้องลองต่อ</p>
+    <p class="concept-line">เจอตัวหารลงตัวตัวแรกก็ตัดสินได้แล้ว ใช้ <code>break</code> หยุดทันที</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>หาจำนวนเฉพาะทั้งหมดตั้งแต่ 2 ถึง 100 (เลขที่หารลงตัวได้แค่ 1 กับตัวเอง) แล้วนับว่ามีกี่ตัว</dd></div><div><dt>รับค่า</dt><dd>ไม่มี (ค่ากำหนดไว้ในโค้ด)</dd></div><div><dt>แสดงผล</dt><dd>จำนวนเฉพาะเรียงเป็นตาราง แถวละ 10 ตัว และบรรทัดสรุป <code>มีทั้งหมด 25 ตัว</code></dd></div></dl><strong>วิธีคิด</strong><ol><li>ตรวจเลขทีละตัว 2 ถึง 100 ด้วย for</li><li>สำหรับแต่ละเลข ลองหารด้วย 2, 3, 4, ... ถ้าเจอตัวที่หารลงตัว แปลว่าไม่ใช่จำนวนเฉพาะ หยุดลองได้เลย</li><li>ถ้าลองจนหมดแล้วไม่เจอตัวหาร แปลว่าเป็นจำนวนเฉพาะ ให้พิมพ์และนับเพิ่ม</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_9.py</span></div><pre class="source-code"><code>count = <span class="tok-num">0</span>
 <span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">2</span>, <span class="tok-num">101</span>):
@@ -321,7 +330,8 @@ path = <span class="tok-fn">str</span>(n)
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.10</span>ออมเงินกี่เดือนถึงเป้า (พร้อมแถบความคืบหน้า)</h4>
-    <p class="concept-line">ฝากเงินทุกเดือนและได้ดอกเบี้ยทบต้น ไม่รู้ว่าต้องกี่เดือน จึงวน while จนยอดเงินถึงเป้า และแสดงแถบความคืบหน้าทุก 3 เดือน</p>
+    <p class="concept-line">จำลองสถานการณ์ทีละเดือนด้วย while จนถึงเป้าหมาย</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>ฝากเงินเท่ากันทุกเดือน และได้ดอกเบี้ยทบต้น 0.5% ต่อเดือน หาว่าต้องฝากกี่เดือนยอดเงินจึงถึงเป้า</dd></div><div><dt>รับค่า</dt><dd>2 ค่า: เป้าหมาย (บาท) และเงินฝากต่อเดือน (บาท) เช่น 30000 และ 2500</dd></div><div><dt>แสดงผล</dt><dd>ทุก 3 เดือน (และเดือนสุดท้าย) แสดงเลขเดือน แถบความคืบหน้า <code>[####....]</code> และยอดเงิน จากนั้นสรุปว่าถึงเป้าเดือนที่เท่าไร ได้ดอกเบี้ยรวมกี่บาท</dd></div></dl><strong>วิธีคิด</strong><ol><li>ไม่รู้จำนวนเดือน จึงใช้ while วนตราบที่ยอดเงินยังน้อยกว่าเป้า</li><li>หนึ่งรอบ = หนึ่งเดือน: เพิ่มเงินฝาก แล้วคิดดอกเบี้ยจากยอดทั้งหมด</li><li>ดอกเบี้ยรวม = ยอดสุดท้าย − เงินที่ฝากเองทั้งหมด</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_10.py</span></div><pre class="source-code"><code>goal = <span class="tok-fn">float</span>(<span class="tok-fn">input</span>(<span class="tok-str">"เป้าหมาย (บาท): "</span>))
 monthly = <span class="tok-fn">float</span>(<span class="tok-fn">input</span>(<span class="tok-str">"ฝากเดือนละ (บาท): "</span>))
@@ -351,7 +361,8 @@ month = <span class="tok-num">0</span>
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.11</span>ตู้กดน้ำอัตโนมัติ: while True กับเมนู</h4>
-    <p class="concept-line">โปรแกรมที่มีเมนูให้เลือกซ้ำไปเรื่อย ๆ นิยมใช้ <code>while True:</code> (วนตลอดไป) แล้วใช้ <code>break</code> ออกเมื่อผู้ใช้เลือกจบ ตอนจบให้ทอนเงินด้วยเหรียญน้อยที่สุด</p>
+    <p class="concept-line">โปรแกรมแบบเมนูวนถามซ้ำ ใช้ <code>while True:</code> แล้วออกด้วย <code>break</code></p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>จำลองตู้กดน้ำราคาขวดละ 15 บาท ให้ผู้ใช้หยอดเหรียญและซื้อน้ำได้ซ้ำ ๆ จนเลือกรับเงินทอน แล้วทอนด้วยจำนวนเหรียญน้อยที่สุด</dd></div><div><dt>รับค่า</dt><dd>เลขเมนูทีละบรรทัด (1 = หยอดเหรียญ แล้วตามด้วยค่าเหรียญ, 2 = ซื้อน้ำ, 0 = รับเงินทอน) ตัวอย่างนี้: หยอด 10 แล้วลองซื้อ (เงินไม่พอ), หยอด 3 (ตู้ไม่รับ), หยอด 5, 2, 1, กด 9 (ไม่มีเมนู), ซื้อ 1 ขวด แล้วกด 0</dd></div><div><dt>แสดงผล</dt><dd>หลังแต่ละคำสั่งแสดงเงินในตู้ และข้อความแจ้ง เช่น ได้น้ำ / เงินไม่พอ / ตู้ไม่รับเหรียญนี้ ตอนจบแสดงเงินทอนและจำนวนเหรียญแต่ละชนิด</dd></div></dl><strong>วิธีคิด</strong><ol><li>ไม่รู้ว่าผู้ใช้จะกดกี่ครั้ง จึงวนตลอดไปด้วย while True และออกเมื่อเลือก 0</li><li>แต่ละรอบแยกงานตามเมนูด้วย if / elif / else และเก็บยอดเงินในตู้ไว้ในตัวแปรเดียว</li><li>ทอนเงิน: เริ่มจากเหรียญใหญ่สุด หักซ้ำจนหักไม่ได้ แล้วค่อยไปเหรียญถัดไป</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_11.py</span></div><pre class="source-code"><code><span class="tok-const">PRICE</span> = <span class="tok-num">15</span>
 balance = <span class="tok-num">0</span>
@@ -417,7 +428,8 @@ balance = <span class="tok-num">0</span>
   </div>
 <div class="source-example">
     <h4><span class="ex-num">ตัวอย่าง 5.12</span>แข่งวิ่งเต่ากับกระต่าย (จำลองด้วยเลขสุ่ม)</h4>
-    <p class="concept-line">เต่าเดินช้าแต่ไม่หยุด กระต่ายวิ่งเร็วแต่ชอบแอบหลับ ใช้ while จำลองการแข่งทีละรอบจนมีคนถึงเส้นชัย และวาดสนามแข่งด้วยตัวอักษร</p>
+    <p class="concept-line">ใช้เลขสุ่มกับ while จำลองเหตุการณ์ทีละรอบจนมีผลแพ้ชนะ</p>
+    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts"><div><dt>ต้องการ</dt><dd>จำลองการแข่งวิ่งระยะ 20 ช่อง เต่าเดินรอบละ 1 ถึง 3 ช่องไม่เคยหยุด กระต่ายวิ่งรอบละ 2 ถึง 5 ช่องแต่มีโอกาส 40% ที่จะหลับไม่ขยับ</dd></div><div><dt>รับค่า</dt><dd>ไม่มี (ค่ากำหนดไว้ในโค้ด และสุ่มด้วย seed คงที่)</dd></div><div><dt>แสดงผล</dt><dd>ทุกรอบแสดงเลขรอบและสนามแข่ง 2 เลน (ตำแหน่ง <code>T</code>, <code>R</code>, ระยะทาง และ <code>zzz</code> ถ้ากระต่ายหลับ) จบด้วยผู้ชนะหรือเสมอ</dd></div></dl><strong>วิธีคิด</strong><ol><li>ไม่รู้ว่าแข่งกี่รอบ จึงวน while ตราบที่ทั้งคู่ยังไม่ถึงเส้นชัย</li><li>แต่ละรอบ: เต่าเดินเสมอ ส่วนกระต่ายสุ่มก่อนว่าหลับหรือวิ่ง</li><li>วาดสนามจากตำแหน่ง: ขีด <code>-</code> เท่าระยะที่วิ่งแล้ว ตามด้วยตัววิ่ง</li><li>จบลูปแล้วตรวจว่าใครถึงเส้นชัย (อาจถึงพร้อมกัน)</li></ol></div>
     
     <div class="source-example-grid"><div class="source-field"><div class="code-block"><div class="code-head"><span class="code-file">example_5_12.py</span></div><pre class="source-code"><code><span class="tok-kw">import</span> random
 random.<span class="tok-fn">seed</span>(<span class="tok-num">9</span>)       <span class="tok-com"># ล็อกเลขสุ่ม ให้รันกี่ครั้งก็ได้ผลเดิม</span>
