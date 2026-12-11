@@ -310,9 +310,10 @@ function renderTopic([heading, detail, extra = {}], chapterNo, topicNo) {
 // กล่อง "เข้าใจโจทย์" ของตัวอย่าง (ใช้เมื่อมี goal) ใช้คลาสเดียวกับกล่องในแบบฝึกหัดท้ายบท
 function exampleSpec(example) {
   if (!example.goal) return "";
-  const facts = [["ต้องการ", example.goal], ["รับค่า", example.input], ["แสดงผล", example.output]]
+  // know = คำสั่งหรือเทคนิคที่ต้องรู้ก่อนเขียน (ข้อความเดียว หรือ array เป็นรายการย่อย)
+  const facts = [["ต้องการ", example.goal], ["รับค่า", example.input], ["แสดงผล", example.output], ["ต้องรู้", example.know]]
     .filter(([, value]) => value)
-    .map(([label, value]) => `<div><dt>${label}</dt><dd>${fmt(value)}</dd></div>`).join("");
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${Array.isArray(value) ? `<ul>${value.map((item) => `<li>${fmt(item)}</li>`).join("")}</ul>` : fmt(value)}</dd></div>`).join("");
   const think = example.think?.length ? `<strong>วิธีคิด</strong><ol>${example.think.map((item) => `<li>${fmt(item)}</li>`).join("")}</ol>` : "";
   return `\n    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts">${facts}</dl>${think}</div>`;
 }

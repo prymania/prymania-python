@@ -305,4 +305,5 @@ code:not(pre code) { border-radius: 5px; background: #eef2f7; padding: 1px 6px; 
 .ex-facts > div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; }
 .ex-facts dt { color: var(--accent); font-weight: 600; }
 .ex-facts dd { margin: 0; }
+.ex-facts dd ul { margin: 0; padding-left: 18px; }
 @media (max-width: 700px) { .ex-facts > div { grid-template-columns: 1fr; gap: 0; } }
