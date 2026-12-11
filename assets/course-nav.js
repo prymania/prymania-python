@@ -79,7 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const visible = new Set();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-    const first = [...links.keys()].find((t) => visible.has(t));
+    // ตัวอย่างแต่ละข้ออยู่ในส่วน "ตัวอย่างโปรแกรม" จึงให้ลิงก์ตัวอย่างที่กำลังอ่านได้ไฮไลต์ก่อน
+    const shown = [...links.keys()].filter((t) => visible.has(t));
+    const first = shown.find((t) => links.get(t).classList.contains("nav-sub")) ?? shown[0];
     links.forEach((a, t) => a.classList.toggle("is-active", t === first));
   }, { rootMargin: "0px 0px -60% 0px" });
   links.forEach((_, target) => observer.observe(target));

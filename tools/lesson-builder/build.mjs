@@ -319,7 +319,7 @@ function exampleSpec(example) {
 
 function renderExample(example, chapterNo, exampleNo) {
   const walkthrough = `<div class="walkthrough"><strong>อธิบาย</strong><ol>${example.steps.map((step) => `<li>${fmt(step)}</li>`).join("")}</ol></div>`;
-  return `<div class="source-example">
+  return `<div class="source-example" id="example-${exampleNo}">
     <h4><span class="ex-num">ตัวอย่าง ${chapterNo}.${exampleNo}</span>${esc(example.title)}</h4>
     <p class="concept-line">${fmt(example.idea)}</p>${exampleSpec(example)}
     ${renderFiles(example)}
@@ -447,10 +447,11 @@ function renderCourseNav({ base = "", current = null } = {}) {
       number: pad(number),
       title: navTitle(chapter),
       group: chapter.group,
-      search: `${chapter.title} ${chapter.summary} ${chapter.concepts.map(([heading]) => heading).join(" ")}`,
+      search: `${chapter.title} ${chapter.summary} ${chapter.concepts.map(([heading]) => heading).join(" ")} ${chapter.examples.map((example) => example.title).join(" ")}`,
       links: (href) => [
         ...chapter.concepts.map(([heading], i) => `<a href="${href(`#topic-${i + 1}`)}"><span class="toc-number">${number}.${i + 1}</span>${esc(heading)}</a>`),
         `<a href="${href("#chapter-examples")}"><span class="toc-number">ตย.</span>ตัวอย่างโปรแกรม</a>`,
+        ...chapter.examples.map((example, i) => `<a class="nav-sub" href="${href(`#example-${i + 1}`)}"><span class="toc-number">${number}.${i + 1}</span>${esc(example.title)}</a>`),
         `<a href="${href("#chapter-exercises")}"><span class="toc-number">ฝึก</span>แบบฝึกหัดท้ายบท</a>`,
         ...(QUIZ_FORMS[number] ? [`<a href="${href("#quiz")}"><span class="toc-number">📝</span>เก็บคะแนนท้ายบท</a>`] : []),
       ],
