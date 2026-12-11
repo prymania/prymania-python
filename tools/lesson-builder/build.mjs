@@ -319,6 +319,26 @@ function exampleSpec(example) {
 
 function renderExample(example, chapterNo, exampleNo) {
   const walkthrough = `<div class="walkthrough"><strong>อธิบาย</strong><ol>${example.steps.map((step) => `<li>${fmt(step)}</li>`).join("")}</ol></div>`;
+  if (example.locked) {
+    // ตัวอย่างที่ล็อก: โชว์โจทย์กับผลลัพธ์ ส่วนโค้ดและคำอธิบายเข้ารหัสด้วยรหัสเดียวกับเฉลยแบบฝึกหัดของบท
+    const run = runPython(example.code, `Chapter ${chapterNo}, example ${exampleNo}`, example);
+    return `<div class="source-example" id="example-${exampleNo}">
+    <h4><span class="ex-num">ตัวอย่าง ${chapterNo}.${exampleNo}</span>${esc(example.title)}</h4>
+    <p class="concept-line">${fmt(example.idea)}</p>${exampleSpec(example)}
+    ${renderFiles(example)}
+    <div class="ex-sample"><strong>${outputLabel(example, "ตัวอย่างผลลัพธ์")}</strong>${outputBody(example, run)}</div>
+    <div class="answer-gate" data-answer-id="${String(chapterNo).padStart(2, "0")}.e${exampleNo}" data-chapter="${chapterNo}">
+      <button class="answer-open" type="button">🔒 ใส่รหัสเพื่อดูโค้ด</button>
+      <form class="password-form" hidden>
+        <label>รหัสดูเฉลยบทที่ ${chapterNo} (ใส่ครั้งเดียว เปิดได้ทุกข้อในบท)<input type="password" autocomplete="off" required></label>
+        <button class="password-submit" type="submit">เปิดเฉลย</button>
+        <p class="password-message" aria-live="polite"></p>
+      </form>
+      <div class="answer-content" hidden data-enc="${encrypt("exercises", chapterNo, `<h4 tabindex="-1">โค้ดและคำอธิบาย</h4>
+        ${codeBlock(example.code, `example_${chapterNo}_${exampleNo}.py`)}${walkthrough}`)}"></div>
+    </div>
+  </div>`;
+  }
   return `<div class="source-example" id="example-${exampleNo}">
     <h4><span class="ex-num">ตัวอย่าง ${chapterNo}.${exampleNo}</span>${esc(example.title)}</h4>
     <p class="concept-line">${fmt(example.idea)}</p>${exampleSpec(example)}
