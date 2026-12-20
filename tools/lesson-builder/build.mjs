@@ -292,7 +292,10 @@ function runBlock(item, code, file, label) {
 
 function renderTopic([heading, detail, extra = {}], chapterNo, topicNo) {
   const num = `${chapterNo}.${topicNo}`;
-  const parts = [`<p>${fmt(detail)}</p>`];
+  // detail เป็นข้อความเดียว หรือ array: ข้อแรกเป็นย่อหน้า ข้อที่เหลือเป็นรายการย่อย
+  const [lead, ...points] = Array.isArray(detail) ? detail : [detail];
+  const parts = [`<p>${fmt(lead)}</p>`];
+  if (points.length) parts.push(`<ul class="concept-points">${points.map((point) => `<li>${fmt(point)}</li>`).join("")}</ul>`);
   if (extra.figure) {
     parts.push(`<figure class="concept-figure"><img src="../${esc(extra.figure.src)}" alt="${esc(extra.figure.alt)}" loading="lazy"><figcaption>${fmt(extra.figure.caption ?? extra.figure.alt)}</figcaption></figure>`);
   }
