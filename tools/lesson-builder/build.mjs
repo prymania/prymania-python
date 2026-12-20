@@ -318,7 +318,9 @@ function exampleSpec(example) {
     .filter(([, value]) => value)
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${Array.isArray(value) ? `<ul>${value.map((item) => `<li>${fmt(item)}</li>`).join("")}</ul>` : fmt(value)}</dd></div>`).join("");
   const think = example.think?.length ? `<strong>วิธีคิด</strong><ol>${example.think.map((item) => `<li>${fmt(item)}</li>`).join("")}</ol>` : "";
-  return `\n    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts">${facts}</dl>${think}</div>`;
+  // givenCode = โค้ด/ข้อมูลที่โจทย์ให้มา แสดงได้แม้โค้ดเฉลยถูกล็อก
+  const given = example.givenCode ? `<strong>ข้อมูลที่ให้</strong>${codeBlock(example.givenCode, example.givenFile ?? "given.py")}` : "";
+  return `\n    <div class="ex-spec"><strong>เข้าใจโจทย์</strong><dl class="ex-facts">${facts}</dl>${given}${think}</div>`;
 }
 
 function renderExample(example, chapterNo, exampleNo) {
